@@ -116,7 +116,6 @@ const FavouriteScreen = ({ navigate }) => {
   const { favouriteItems, removeItem, isFavourites } = useFavourites();
 
     const [fontsLoaded] = useFonts({
-          // Yahan apni custom fonts ki mapping dein
           'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'), 
           'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'), 
           'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
@@ -145,7 +144,6 @@ const FavouriteScreen = ({ navigate }) => {
           data={favouriteItems}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            // Passing the removeItem function down to the Card component
             <FavouriteCard item={item} onDelete={removeItem} />
           )}
           contentContainerStyle={styles.listContent}
@@ -169,7 +167,6 @@ const FavouriteScreen = ({ navigate }) => {
   );
 };
 
-// --- STYLESHEET (No changes needed here for logic) ---
 const styles = StyleSheet.create({
   container: {
     height: '100%',

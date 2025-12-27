@@ -5,9 +5,9 @@ import {
     View,
     TouchableOpacity,
     ScrollView,
-    Modal, // Modal component import kiya
+    Modal,
     Pressable,
-    Dimensions, // Modal ke andar buttons ke liye
+    Dimensions,
 } from "react-native";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -27,7 +27,7 @@ const PRIMARY_TEXT = '#FFFFFF';
 const SECONDARY_TEXT = '#B0B0B0';
 const SPACING = 16;
 
-// --- Static Data (American details ke mutabiq) ---
+// --- Static Data ---
 const mockAddress = {
     street: "742 Evergreen Terrace",
     city: "Springfield, OR 97477",
@@ -43,7 +43,6 @@ const mockPayment = {
 const CheckoutScreen = ({ navigate }) => {
     //   const { deleteAllCarts, isLoading } = useProductStorage();
     //   const navigate = useNavigation();
-    // Hum yahan cartItemDetails ko use kar rahe hain, jaisa ki aapke pichle code mein tha.
 
     const { cartItems, removeAllFromCart } = useCart();
     const cartItemDetails = cartItems;
@@ -51,13 +50,12 @@ const CheckoutScreen = ({ navigate }) => {
     // console.log(params,"CartItems");
 
     // State for Modals
-    const [showConfirmationModal, setShowConfirmationModal] = useState(false); // Pehla modal (Confirm Order)
-    const [showSuccessModal, setShowSuccessModal] = useState(false); // Doosra modal (Order Success)
+    const [showConfirmationModal, setShowConfirmationModal] = useState(false); 
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
     // Delivery Fee
     const DELIVERY_FEE = 5.0;
 
-    // Cart items aur total ko calculate karein
     const calculateSubtotal = () => {
         return cartItemDetails
             .reduce((sum, item) => sum + item.price * item.quantity, 0)
@@ -72,7 +70,6 @@ const CheckoutScreen = ({ navigate }) => {
     const subtotal = calculateSubtotal();
     const grandTotal = calculateGrandTotal();
 
-    // Focus effect on Cart Load (CartScreen ki tarah)
     //   useFocusEffect(
     //     useCallback(() => {
     //       return () => {};
@@ -80,14 +77,12 @@ const CheckoutScreen = ({ navigate }) => {
     //   );
 
     const [fontsLoaded] = useFonts({
-        // Yahan apni custom fonts ki mapping dein
         'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
         'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
         'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'),
     });
 
     const [isLoading, setIsLoading] = useState(false)
-    // Agar cart khali ho aur user check out karne ki koshish kare
     // if (isLoading || cartItemDetails.length === 0) {
     //     return (
     //         <>
@@ -103,30 +98,23 @@ const CheckoutScreen = ({ navigate }) => {
 
     // --- 1. Order Confirmation aur Cart Clearing ---
     const confirmOrder = async () => {
-        // 1. Confirmation Modal band karein
         setShowConfirmationModal(false);
 
-        // 2. Cart ko permanent empty karein
         // await deleteAllCarts();
         console.log("Cart cleared permanently after order confirmation.");
 
-        // 3. Success Modal dikhao
         setShowSuccessModal(true);
     };
 
     // --- 2. Final Navigation ---
     const goToHomeScreen = () => {
-        // Success Modal band karein
         setShowSuccessModal(false);
         removeAllFromCart();
-        // Home Screen par navigate karein
-        // MainTabs aur HomeTab aapke Navigation structure par depend karta hai.
         navigate("Home");
     }
 
     // Place Order Button click
     const handlePlaceOrder = () => {
-        // Confirmation modal dikhao
         setShowConfirmationModal(true);
     };
 
@@ -192,7 +180,7 @@ const CheckoutScreen = ({ navigate }) => {
                         </View>
                     </View>
 
-                    {/* --- 3. Order Summary (CartScreen ki tarah) --- */}
+                    {/* --- 3. Order Summary --- */}
                     <View style={[styles.card, styles.summaryCard]}>
                         <Text style={styles.cardTitle}>Order Summary</Text>
                         <View style={styles.totalRow}>
@@ -228,7 +216,7 @@ const CheckoutScreen = ({ navigate }) => {
             </View>
 
             {/* ------------------------------------------------------------------ */}
-            {/* --- MODAL 1: Custom Confirmation Modal (Pehle wala) --- */}
+            {/* --- MODAL 1: Custom Confirmation Modal --- */}
             {/* ------------------------------------------------------------------ */}
             <Modal
                 animationType="fade"
@@ -253,7 +241,7 @@ const CheckoutScreen = ({ navigate }) => {
                             </Pressable>
                             <Pressable
                                 style={[styles.modalButton, styles.buttonConfirm]}
-                                onPress={confirmOrder} // Ab yeh success modal ko call karega
+                                onPress={confirmOrder}
                             >
                                 <Text style={styles.textStyle}>Yes, Confirm!</Text>
                             </Pressable>
@@ -261,15 +249,11 @@ const CheckoutScreen = ({ navigate }) => {
                     </View>
                 </View>
             </Modal>
-
-            {/* ------------------------------------------------------------------ */}
-            {/* --- MODAL 2: Order Success Modal (Naya Modal) --- */}
-            {/* {------------------------------------------------------------------} */}
             <Modal
                 animationType="slide"
                 transparent={true}
                 visible={showSuccessModal}
-                onRequestClose={goToHomeScreen} // Back button press par bhi home chala jaye
+                onRequestClose={goToHomeScreen}
             >
                 <View style={styles.centeredView}>
                     <View style={styles.successModalView}>
@@ -281,7 +265,7 @@ const CheckoutScreen = ({ navigate }) => {
                         </Text>
                         <Pressable
                             style={[styles.modalButton, styles.successButton]}
-                            onPress={goToHomeScreen} // Home Screen par jayega
+                            onPress={goToHomeScreen}
                         >
                             <Text style={styles.textStyle}>Back to Home</Text>
                         </Pressable>
@@ -291,10 +275,6 @@ const CheckoutScreen = ({ navigate }) => {
         </>
     );
 };
-
-// ---------------------------------------------------
-// Stylesheet
-// ---------------------------------------------------
 
 const styles = StyleSheet.create({
     container: {
@@ -401,7 +381,7 @@ const styles = StyleSheet.create({
 
     // --- Summary Styles (Copied from CartScreen) ---
     summaryCard: {
-        marginBottom: 100, // Fixed bottom button ke liye space
+        marginBottom: 100,
     },
     totalRow: {
         flexDirection: "row",

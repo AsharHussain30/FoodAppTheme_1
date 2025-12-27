@@ -3,7 +3,7 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView, // react-native se hi import rehne diya gaya hai
+  ScrollView,
   TextInput,
   Image,
   TouchableOpacity,
@@ -15,11 +15,11 @@ import {
 import { SafeAreaView } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import BannerScreen from './BannerScreen';
-import { useCart } from './CartContext'; // Import the hook
+import { useCart } from './CartContext';
 
 const { width,height } = Dimensions.get('window');
 const SPACING = width * 0.045;
-const BANNER_HEIGHT = 180; // Fixed height (taaki carousel row ki height set ho)
+const BANNER_HEIGHT = 180;
 const CAROUSEL_ITEM_WIDTH = width - SPACING * 2;
 
 // --- Colors for Enhanced Dark Theme ---
@@ -203,8 +203,6 @@ const DUMMY_Total_Items = [
 const BANNER_IMAGE =
   'https://pngimg.com/uploads/barbecue/small/barbecue_PNG51.png';
 
-// --- DUMMY DATA MEIN YEH WAALA NAYA ARRAY ADD KAREIN ---
-
 // --- END DUMMY DATA ---
 
 // --- MAIN SCREEN COMPONENT ---
@@ -289,7 +287,7 @@ const HomeScreen = ({ navigate }) => {
           }
         ]} />
 
-        {/* Outer Circle (Shadow/Lift effect ke liye) */}
+        {/* Outer Circle */}
         <View style={[
           cartStyles.cartButton,
           {
@@ -333,7 +331,6 @@ const HomeScreen = ({ navigate }) => {
     );
   });
 
-  // --- SUB-COMPONENTS MEIN YEH ADD KAREIN ---
   const DealCard = React.memo(({ item }) => (
     <View
       style={[styles.bannerContainer, { backgroundColor: item.promoColor }]}>
@@ -345,26 +342,19 @@ const HomeScreen = ({ navigate }) => {
         </TouchableOpacity>
       </View>
 
-      {/* Image ka area */}
       <Image
-        source={item.image} // Replace with your actual image source (local or remote)
-        // Ya agar aapne local file use kiya hai: source={BannerImage}
+        source={item.image}
         style={styles.sausageImage}
         resizeMode="contain"
       />
     </View>
   ));
-  // ---
 
-  // Filter items based on search text (Live filtering)
   console.log(isFocused, searchQuery, 'cat');
 
   const filteredItems = useMemo(() => {
     let itemsToFilter = [...DUMMY_Total_Items];
 
-    // -------------------------------------------------------------
-    // **A. FILTERING LOGIC (Highest Priority se Low Priority tak)**
-    // -------------------------------------------------------------
 
     // 2. **Search Query Filter**
     if (searchQuery.trim().length > 0) {
@@ -373,7 +363,6 @@ const HomeScreen = ({ navigate }) => {
       itemsToFilter = itemsToFilter.filter((item) => {
         console.log(item);
 
-        // Item name ya description search text se match hona chahiye
         return item.title.toLowerCase().includes(lowercasedQuery);
       });
     }
@@ -631,8 +620,6 @@ const styles = StyleSheet.create({
   },
   microphoneIcon: { right: 0 },
 
-  // --- STYLESHEET KE ANDAR (Carousel Section) ---
-
   // 1. Carousel container styling (Flalist contentContainerStyle)
   dealsCarouselContainer: {
     paddingLeft: SPACING, // Only left padding
@@ -641,11 +628,10 @@ const styles = StyleSheet.create({
 
   // 2. Individual Banner/Deal Card
   bannerContainer: {
-    // Yeh style DealCard component ke root View mein lagega
-    width: CAROUSEL_ITEM_WIDTH, // Dynamic width (Screen size par depend karega)
+    width: CAROUSEL_ITEM_WIDTH,
     height: BANNER_HEIGHT,
     borderRadius: 15,
-    marginRight: SPACING, // Agle card ke liye space
+    marginRight: SPACING,
     flexDirection: 'row',
     alignItems: 'center',
     overflow: 'hidden',
@@ -655,19 +641,15 @@ const styles = StyleSheet.create({
 
   // 3. Text Content Container
   textContainer: {
-    // Flex 1 ya 1.5 denge taaki yeh available space ka bada hissa le
     flex: 1.5,
     padding: 20,
     zIndex: 1,
-    // Height/Width 100% aur hardcoded nahi chahiye
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     color: SECONDARY_TEXT,
     marginBottom: 5,
-    // Font size ko thoda kam ya 'scale' kar sakte hain agar zyada chhota screen ho
-    // Example: fontSize: width > 400 ? 24 : 20,
   },
   subtitle: {
     fontSize: 14,
@@ -695,14 +677,11 @@ const styles = StyleSheet.create({
 
   // 4. Image Styling (Most critical for responsiveness)
   sausageImage: {
-    // Image ki size BANNER_HEIGHT se 10-20% zyada rakhi
     width: BANNER_HEIGHT * 1.1, // Approx 176px if BANNER_HEIGHT is 160
-    height: BANNER_HEIGHT * 1.1, // Square image ke liye
+    height: BANNER_HEIGHT * 1.1, // Square image
     position: 'absolute',
-    // Right ko relative to CAROUSEL_ITEM_WIDTH adjust kiya ja sakta hai
     right: -20,
-    // Top ko center karne ke liye
-    top: -(BANNER_HEIGHT * 1.1 - BANNER_HEIGHT) / 2, // Image height aur banner height ke difference ko adjust kiya
+    top: -(BANNER_HEIGHT * 1.1 - BANNER_HEIGHT) / 2,
   },
 
   bannerSection: {
@@ -737,19 +716,14 @@ const styles = StyleSheet.create({
   },
 
   rowWrapper: {
-    // ColumnWrapperStyle mein side padding nahi dete, bas columns ke beech space manage karte hain.
-    // Isliye main rowWrapper ko hatakar spacing FoodCard mein adjust karunga.
     justifyContent: 'space-between',
-    paddingHorizontal: SPACING, // Isko wapas le aaya taaki columns ke corners screen se chipke na
+    paddingHorizontal: SPACING,
     marginBottom: SPACING,
   },
   foodCard: {
     backgroundColor: CARD_BG, // Dark card background
     borderRadius: 18,
     width: '100%',
-    // Naya Margin Adjustment: Dono cards ko SPACING/2 ka margin milta hai
-    // marginHorizontal: 5,
-    // MaxWidth set karna zaroori hai agar rowWrapper mein space-between use ho raha ho
     maxWidth: (width - SPACING * 3) / 2, // Width - (Left Padding + Right Padding + Middle Space) / 2
 
     // Shadow for Dark Theme contrast
@@ -772,7 +746,7 @@ const styles = StyleSheet.create({
     right: 10,
     // Opaque background for clarity over the image
     backgroundColor: 'rgba(0,0,0,0.7)',
-    borderRadius: 15, // Zyada rounded corners
+    borderRadius: 15,
     paddingHorizontal: 8,
     paddingVertical: 4,
     zIndex: 1,
@@ -782,7 +756,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: "center",
     textAlignVertical: "center",
-    marginLeft: 4, // Thoda zyada space icon se
+    marginLeft: 4,
     fontWeight: 'bold',
     fontFamily: "Poppins-Light",
     // fontFamily: PRIMARY_FONT,
@@ -794,7 +768,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   foodTitle: {
-    fontSize: width * 0.045, // Thoda chhota kiya taaki fit ho
+    fontSize: width * 0.045,
     fontWeight: 'bold',
     color: PRIMARY_TEXT,
     marginBottom: 5,
@@ -804,7 +778,7 @@ const styles = StyleSheet.create({
   foodDetailsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8, // Thoda zyada space price row se
+    marginBottom: 8,
   },
   foodDetailText: {
     fontSize: 10,
@@ -830,7 +804,7 @@ const styles = StyleSheet.create({
   addtocartButton: {
     backgroundColor: ACCENT_COLOR, // Bright accent color
     borderRadius: 12,
-    padding: 8, // Button ko square shape mein maintain kiya
+    padding: 8,
   },
 
   // Recommended Cards

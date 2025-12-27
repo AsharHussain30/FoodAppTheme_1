@@ -11,7 +11,6 @@ import {
   StatusBar,
   Alert,
 } from 'react-native';
-// Note: SafeAreaView ko react-native se import rakha gaya hai jaisa aapke previous code mein tha.
 import { SafeAreaView } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useFavourites } from './FavouriteContext'; // Import the hook
@@ -19,9 +18,8 @@ import { useCart } from './CartContext'; // Import the hook
 import { useFonts } from 'expo-font';
 
 const { height } = Dimensions.get('window');
-const SPACING = 20; // Thoda zyada space for details screen
+const SPACING = 20;
 
-// --- Colors and Fonts (Same as Home Screen) ---
 const PRIMARY_BG = '#121212';
 const CARD_BG = '#282828';
 const ACCENT_COLOR = '#FF4500';
@@ -67,7 +65,6 @@ const ProductDetailScreen = ({ navigate, params }) => {
     );
     addToCart({ ...params, quantity });
     navigate("Cart")
-    // Yahan par actual add-to-cart logic aayega
   };
 
   //Favourite Function
@@ -102,7 +99,6 @@ const ProductDetailScreen = ({ navigate, params }) => {
   };
 
   const [fontsLoaded] = useFonts({
-    // Yahan apni custom fonts ki mapping dein
     'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
     'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
     'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'),
@@ -230,7 +226,7 @@ const styles = StyleSheet.create({
     backgroundColor: PRIMARY_BG,
     position: 'absolute',
   },
-  scrollContent: { paddingBottom: 100 }, // Bottom bar ke liye space
+  scrollContent: { paddingBottom: 100 },
 
   // Header (Top Bar)
   header: {
@@ -240,14 +236,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
     height: 60 + (Platform.OS === 'android' ? StatusBar.currentHeight : 0),
-    position: 'absolute', // Image ke upar overlay
+    position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     zIndex: 10,
   },
   headerIcon: {
-    backgroundColor: 'rgba(0,0,0,0.5)', // Icon ke peeche halka black background
+    backgroundColor: 'rgba(0,0,0,0.5)',
     borderRadius: 20,
     padding: 8,
   },
@@ -255,7 +251,7 @@ const styles = StyleSheet.create({
   // Image Section
   imageWrapper: {
     width: '100%',
-    height: height * 0.45, // Screen ka 45% height
+    height: height * 0.45,
     backgroundColor: CARD_BG,
     overflow: 'hidden',
   },
@@ -267,7 +263,7 @@ const styles = StyleSheet.create({
   // Details Container
   detailsContainer: {
     padding: SPACING,
-    marginTop: -30, // Image se overlap karne ke liye
+    marginTop: -30,
     backgroundColor: PRIMARY_BG,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,

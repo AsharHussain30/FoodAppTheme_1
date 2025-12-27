@@ -160,7 +160,7 @@ const Orders = ({ navigate }) => {
           }
         ]} />
 
-        {/* Outer Circle (Shadow/Lift effect ke liye) */}
+        {/* Outer Circle */}
         <View style={[
           cartStyles.cartButton,
           { 
@@ -218,7 +218,6 @@ const Orders = ({ navigate }) => {
   );
 
   const [fontsLoaded] = useFonts({
-        // Yahan apni custom fonts ki mapping dein
         'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'), 
         'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
         'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'), 

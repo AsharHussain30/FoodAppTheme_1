@@ -16,7 +16,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const { width, height } = Dimensions.get('window');
 
-// Aapke Dark Theme variables
 const PRIMARY_BG = '#121212';
 const CARD_BG = '#282828';
 const PRIMARY_TEXT = '#FFFFFF';
@@ -117,7 +116,7 @@ const Bookmark = ({ navigate }) => {
           }
         ]} />
 
-        {/* Outer Circle (Shadow/Lift effect ke liye) */}
+        {/* Outer Circle */}
         <View style={[
           cartStyles.cartButton,
           {
@@ -161,11 +160,9 @@ const Bookmark = ({ navigate }) => {
     );
   });
 
-  // Check karte hain ki koi item saved hai ya nahi
   const hasBookmarks = BOOKMARKED_ITEMS.length > 0;
 
       const [fontsLoaded] = useFonts({
-            // Yahan apni custom fonts ki mapping dein
             'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'), 
             'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'), 
             'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),

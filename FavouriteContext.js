@@ -1,7 +1,6 @@
-// FavouritesContext.js
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import {View,Text} from "react-native"
-import AsyncStorage from '@react-native-async-storage/async-storage'; // 👈 Import AsyncStorage
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // --- CONSTANTS ---
 export const FavouritesContext = createContext();

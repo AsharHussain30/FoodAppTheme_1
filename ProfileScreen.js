@@ -13,7 +13,6 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-// Aapke Dark Theme variables ka istemal kiya gaya hai
 const PRIMARY_BG = '#121212';
 const CARD_BG = '#282828';
 const PRIMARY_TEXT = '#FFFFFF';
@@ -51,7 +50,7 @@ const ProfileScreen = ({ navigate }) => {
           }
         ]} />
 
-        {/* Outer Circle (Shadow/Lift effect ke liye) */}
+        {/* Outer Circle */}
         <View style={[
           cartStyles.cartButton,
           {
@@ -106,7 +105,6 @@ const ProfileScreen = ({ navigate }) => {
   };
 
   const [fontsLoaded] = useFonts({
-    // Yahan apni custom fonts ki mapping dein
     'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
     'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
     'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'),
@@ -164,7 +162,7 @@ const ProfileScreen = ({ navigate }) => {
             </View>
           </View>
 
-          {/* Navigation Button (Wapas Home jane ke liye) */}
+          {/* Navigation Button */}
           <View style={styles.buttonWrapper}>
             <Button
               title="Save"
@@ -214,7 +212,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     alignItems: 'center',
-    paddingBottom: 40, // Neeche space dene ke liye
+    paddingBottom: 40,
   },
   contentContainer: {
     paddingBottom: height * 0.05

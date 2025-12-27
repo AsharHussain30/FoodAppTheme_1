@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList, StatusBar, TouchableOpacity, Image, SafeAreaView, Dimensions } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-// 🚨 NOTE: Replace '../contexts/CartContext' with your actual path
 import { useCart } from './CartContext';
 import { useFonts } from 'expo-font';
 
@@ -62,11 +61,9 @@ const CartItemCard = ({ item, updateQuantity, removeFromCart }) => (
 
 // --- MAIN CART SCREEN ---
 const CartScreen = ({ navigate }) => {
-    // 🚨 Get state and functions from the global context
     const { cartItems, cartTotal, removeFromCart, updateQuantity } = useCart();
 
     const [fontsLoaded] = useFonts({
-        // Yahan apni custom fonts ki mapping dein
         'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
         'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
         'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'),

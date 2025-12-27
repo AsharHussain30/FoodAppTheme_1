@@ -16,7 +16,7 @@ import { useFonts } from 'expo-font';
 const { width ,height} = Dimensions.get('window');
 const CARD_WIDTH = width * 0.9;
 const SPACING = width * 0.05;
-const ITEM_SIZE = CARD_WIDTH + SPACING; // Har item ki total jagah
+const ITEM_SIZE = CARD_WIDTH + SPACING;
 
 // --- THEME & RESPONSIVE CONSTANTS ---
 const PRIMARY_BG = '#121212';     
@@ -73,11 +73,10 @@ const BANNER_DATA = [
 
 const BannerScreen = () => {
   const [activeIndex, setActiveIndex] = useState(0); // State for dot indicator
-  const flatListRef = useRef(null); // FlatList ko reference karne ke liye
+  const flatListRef = useRef(null); // FlatList Ref
 
   // Auto-scroll functionality
   useEffect(() => {
-    // Har 5 seconds (5000ms) ke baad scroll karo
     const interval = setInterval(() => {
       let nextIndex = (activeIndex + 1) % BANNER_DATA.length;
       
@@ -88,16 +87,14 @@ const BannerScreen = () => {
       
       setActiveIndex(nextIndex);
 
-    }, 5000); // Time adjust kar sakte ho
+    }, 5000);
 
     return () => clearInterval(interval); // Cleanup on component unmount
   }, [activeIndex]);
 
 
-  // Jab scroll ho toh activeIndex update karo
   const handleScroll = (event) => {
     const contentOffsetX = event.nativeEvent.contentOffset.x;
-    // Pata karo ke konsa index center mein hai
     const index = Math.round(contentOffsetX / ITEM_SIZE);
     setActiveIndex(index);
   };
@@ -156,8 +153,8 @@ const BannerScreen = () => {
             styles.dot,
             { 
               backgroundColor: index === activeIndex ? 
-              ACCENT_COLOR : SECONDARY_TEXT, // Active dot ka color change kiya
-              width: index === activeIndex ? 20 : 8, // Active dot thora lamba
+              ACCENT_COLOR : SECONDARY_TEXT,
+              width: index === activeIndex ? 20 : 8,
             },
           ]}
         />
@@ -166,7 +163,6 @@ const BannerScreen = () => {
   );
 
       const [fontsLoaded] = useFonts({
-            // Yahan apni custom fonts ki mapping dein
             'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'), 
             'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'), 
             'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
@@ -183,12 +179,12 @@ const BannerScreen = () => {
         keyExtractor={(item) => item.id}
         horizontal
         showsHorizontalScrollIndicator={false}
-        pagingEnabled // Pura card ek saath snap hoga
-        snapToInterval={ITEM_SIZE} // Scroll/Snap interval set kiya
+        pagingEnabled
+        snapToInterval={ITEM_SIZE}
         decelerationRate="fast" 
         onScroll={handleScroll}
-        scrollEventThrottle={16} // Performance ke liye
-        contentContainerStyle={styles.flatListContent} // Padding add kiya
+        scrollEventThrottle={16}
+        contentContainerStyle={styles.flatListContent}
         getItemLayout={(data, index) => ({
             length: ITEM_SIZE,
             offset: ITEM_SIZE * index,
@@ -203,18 +199,18 @@ const BannerScreen = () => {
 const styles = StyleSheet.create({
   safeArea: {
     // backgroundColor: '#f5f5f5',
-    marginVertical: 10, // Thora space diya upar neeche
+    marginVertical: 10,
   },
 
   // FlatList Content Container Styles
   flatListContent: {
-    paddingHorizontal: SPACING / 2, // Left aur right padding
+    paddingHorizontal: SPACING / 2,
   },
 
-  // Banner Wrapper Styles (Yeh naya add kiya hai spacing manage karne ke liye)
+  // Banner Wrapper Styles
   bannerCardWrapper: {
     width: width * 0.85,
-    marginHorizontal: 2.5, // Har card ke beech mein space
+    marginHorizontal: 2.5,
     borderRadius:10,
     padding:10,
   },
@@ -224,17 +220,16 @@ const styles = StyleSheet.create({
     // height: width * 0.37,
     borderRadius: 10,
     overflow: 'hidden',
-    // 'marginBottom: 30' yahan se hata diya, ab sirf safeArea mein padding hai
     // backgroundColor: '#1E4620',
   },
   bannerImage: {
     ...StyleSheet.absoluteFillObject,
-    height: "110%" // Pehle 110% tha, ab 100% kiya
+    height: "110%"
   },
   bannerOverlay: {
     ...StyleSheet.absoluteFillObject,
     padding: 20,
-    justifyContent: 'flex-end', // Text ko neeche dikhane ke liye
+    justifyContent: 'flex-end',
   },
 
     title: {
@@ -276,18 +271,17 @@ const styles = StyleSheet.create({
     top: 30,
   },
 
-  // Indicator Styles (Naye add kiye gaye hain)
   indicatorContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 15,
-    // marginBottom: 30, // Neeche se space
+    // marginBottom: 30,
   },
   dot: {
     height: 8,
     borderRadius: 5,
     marginHorizontal: 4,
-    transition: 'all 0.3s', // Agar web par use ho toh smooth transition
+    transition: 'all 0.3s',
   },
 });
 
